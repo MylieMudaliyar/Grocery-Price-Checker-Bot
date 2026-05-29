@@ -78,7 +78,7 @@ function ItemRow({ result, isBest }: { result: PlatformResult; isBest: boolean }
         onClick={() => result.products.length > 0 && setOpen(o => !o)}
       >
         <span className="text-sm">{result.emoji}</span>
-        <span className="text-xs text-gray-600 w-28 shrink-0">{result.platformName}</span>
+        <span className="text-xs text-gray-600 w-16 sm:w-28 shrink-0">{result.platformName}</span>
         {result.error ? (
           <span className="text-xs text-gray-400 italic">unavailable</span>
         ) : result.cheapestPrice === null ? (
@@ -128,7 +128,7 @@ function ResultsBubble({ response, items, location, isDemo }: {
   const uniqueItems = [...new Set(response.results.map(r => r.item))];
 
   return (
-    <div className="bg-white rounded-2xl rounded-bl-sm shadow-sm overflow-hidden max-w-sm w-full">
+    <div className="bg-white rounded-2xl rounded-bl-sm shadow-sm overflow-hidden w-full" style={{ maxWidth: 'min(24rem, calc(100vw - 4rem))' }}>
       {/* Demo banner */}
       {isDemo && (
         <div className="bg-amber-50 border-b border-amber-200 px-4 py-1.5 flex items-center gap-1.5">
@@ -168,17 +168,17 @@ function ResultsBubble({ response, items, location, isDemo }: {
           {response.cartTotals.filter(t => t.itemsFound > 0).map((t, i) => {
             const orderUrl = PLATFORM_ORDER_URL[t.platformId]?.(items);
             return (
-              <div key={t.platformId} className="flex items-center gap-2 text-sm mb-2">
+              <div key={t.platformId} className="flex items-center gap-1.5 text-sm mb-2 flex-wrap">
                 <span>{t.emoji}</span>
-                <span className="text-gray-700 flex-1">{t.platformName}</span>
-                <span className={`font-bold ${i === 0 ? 'text-green-700' : 'text-gray-600'}`}>
+                <span className="text-gray-700 flex-1 min-w-0 truncate">{t.platformName}</span>
+                <span className={`font-bold shrink-0 ${i === 0 ? 'text-green-700' : 'text-gray-600'}`}>
                   ₹{t.total.toFixed(2)}
                 </span>
                 {i === 0 && <span className="text-xs text-green-600">✨</span>}
-                <span className="text-xs text-gray-400">{t.itemsFound}/{items.length}</span>
+                <span className="text-xs text-gray-400 shrink-0">{t.itemsFound}/{items.length}</span>
                 {orderUrl && (
                   <a href={orderUrl} target="_blank" rel="noopener noreferrer"
-                    className={`text-xs font-semibold px-2.5 py-1 rounded-full border transition-colors shrink-0 ${
+                    className={`text-xs font-semibold px-3 py-1.5 rounded-full border transition-colors shrink-0 min-h-[2rem] flex items-center ${
                       i === 0
                         ? 'bg-[#075e54] text-white border-[#075e54] hover:bg-[#128c7e]'
                         : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'
@@ -428,33 +428,33 @@ export default function Home() {
                                   'e.g. milk, eggs, bread, onions';
 
   return (
-    <div className="flex flex-col h-screen max-w-lg mx-auto bg-[#e5ddd5] relative">
+    <div className="flex flex-col h-[100dvh] max-w-lg mx-auto bg-[#e5ddd5] relative">
 
       {/* ── Header ── */}
-      <div className="bg-[#075e54] text-white px-4 py-3 flex items-center gap-3 shadow-md shrink-0 z-10">
-        <div className="w-10 h-10 rounded-full bg-[#25d366] flex items-center justify-center text-xl">🛒</div>
+      <div className="bg-[#075e54] text-white px-4 py-3 flex items-center gap-2 shadow-md shrink-0 z-10">
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#25d366] flex items-center justify-center text-lg sm:text-xl shrink-0">🛒</div>
         <div className="flex-1 min-w-0">
           <p className="font-semibold text-sm leading-tight">Grocery Price Bot</p>
           <p className="text-xs text-green-200 truncate">
             {displayLocation ? `🇮🇳 ${displayLocation} · Blinkit, Zepto` : 'Online'}
           </p>
         </div>
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           {displayLocation && state !== 'ended' && (
             <button onClick={handleLocationCommand}
-              className="text-green-200 hover:text-white text-xs underline">
+              className="text-green-200 hover:text-white text-xs underline py-1 px-1">
               change
             </button>
           )}
           {state === 'ended' ? (
             <button onClick={handleRestart}
-              className="text-xs font-medium bg-[#25d366] text-white px-3 py-1.5 rounded-full hover:bg-green-400 transition-colors">
+              className="text-xs font-medium bg-[#25d366] text-white px-3 py-1.5 rounded-full hover:bg-green-400 transition-colors whitespace-nowrap">
               New chat
             </button>
           ) : (
             state !== 'demo-prompt' && (
               <button onClick={handleEndChat}
-                className="text-xs text-red-300 hover:text-red-200 underline">
+                className="text-xs text-red-300 hover:text-red-200 underline py-1 px-1 whitespace-nowrap">
                 End chat
               </button>
             )
@@ -501,13 +501,13 @@ export default function Home() {
 
                   {/* Demo prompt buttons */}
                   {state === 'demo-prompt' && isLastBotText && (
-                    <div className="flex gap-2 mt-2 ml-1">
+                    <div className="flex flex-wrap gap-2 mt-2 ml-1">
                       <button onClick={playDemo}
-                        className="bg-white border border-[#25d366] text-[#075e54] text-sm font-medium px-4 py-2 rounded-full shadow-sm hover:bg-green-50 transition-colors">
+                        className="bg-white border border-[#25d366] text-[#075e54] text-sm font-medium px-4 py-2.5 rounded-full shadow-sm hover:bg-green-50 transition-colors min-h-[2.5rem]">
                         👀 Yes, show me!
                       </button>
                       <button onClick={skipDemo}
-                        className="bg-white border border-gray-300 text-gray-500 text-sm font-medium px-4 py-2 rounded-full shadow-sm hover:bg-gray-50 transition-colors">
+                        className="bg-white border border-gray-300 text-gray-500 text-sm font-medium px-4 py-2.5 rounded-full shadow-sm hover:bg-gray-50 transition-colors min-h-[2.5rem]">
                         Skip
                       </button>
                     </div>
@@ -526,13 +526,13 @@ export default function Home() {
                             if (v.length === 6) { setInputText(''); confirmLocation(v); }
                           }}
                           placeholder="Pincode (6 digits)"
-                          className="w-36 px-3 py-2 rounded-full border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#25d366]"
+                          className="w-40 px-4 py-2.5 rounded-full border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#25d366]"
                         />
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {INDIA_CITIES.map(city => (
                           <button key={city} onClick={() => confirmLocation(city)}
-                            className="bg-white border border-[#25d366] text-[#075e54] text-xs font-medium px-3 py-1.5 rounded-full shadow-sm hover:bg-green-50 transition-colors">
+                            className="bg-white border border-[#25d366] text-[#075e54] text-xs font-medium px-3 py-2 rounded-full shadow-sm hover:bg-green-50 transition-colors min-h-[2rem]">
                             {city}
                           </button>
                         ))}
@@ -563,7 +563,8 @@ export default function Home() {
       </div>
 
       {/* ── Input bar ── */}
-      <div className="bg-[#f0f0f0] px-3 py-2 flex items-center gap-2 shrink-0 border-t border-gray-200">
+      <div className="bg-[#f0f0f0] px-3 py-2 flex items-center gap-2 shrink-0 border-t border-gray-200"
+        style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}>
         <input
           ref={inputRef}
           type="text"
